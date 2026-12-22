@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Horizon Ground Station</title>
+        <link rel="icon" type="image/x-icon" href="graphics/favicon.png">
+        <link rel="stylesheet" href="style/style.css">
+    </head>
+    <body>
+        <div id="topbar">
+            <img id="top-logo" src="graphics/logo_primary_resize.png">
+            <div class="spacer-bar"></div>
+            <h1 id="header">Ground Station Interface</h1>
+
+            <div class="spacer"></div>
+
+            <h1 id="clock">T+00:00</h1>
+
+            <div class="spacer"></div>
+
+            <div id="payload-icon" class="icon-element" title="Payload">
+                <img class="icon" src="graphics/Icons/payload.png">
+                <div class="status"></div>
+            </div>
+
+            <div class="spacer-bar"></div>
+
+            <div id="avionics-icon" class="icon-element" title="Flight Computer (Avionics)">
+                <img class="icon" src="graphics/Icons/avionics.png">
+                <div class="status"></div>
+            </div>
+
+            <div id="rocket-connection" class="connection-dots">
+                <span class="connection-dot" data-pos="0"></span>
+                <span class="connection-dot" data-pos="1"></span>
+                <span class="connection-dot" data-pos="2"></span>
+            </div>
+
+            <div id="groundstation-icon" class="icon-element" title="Ground Station">
+                <img class="icon" src="graphics/Icons/gs.png">
+                <div class="status"></div>
+            </div>
+
+            <div id="wifi-connection" class="connection-dots">
+                <span class="connection-dot" data-pos="2"></span>
+                <span class="connection-dot" data-pos="1"></span>
+                <span class="connection-dot" data-pos="0"></span>
+            </div>
+
+            <div id="wifi-icon" class="icon-element" title="Internet">
+                <img class="icon" src="graphics/Icons/wifi.png">
+                <div class="status"></div>
+            </div>
+        </div>
+
+        <div id="tabs">
+            <button class="tab active" data-tab="dashboard" data-index="1">
+                <p>Dashboard</p>
+            </button>
+
+            <button class="tab" data-tab="avionics" data-index="2">
+                <p>Avionics</p>
+            </button>
+
+            <button class="tab" data-tab="payload" data-index="3">
+                <p>Payload</p>
+            </button>
+            
+            <button class="tab" data-tab="commands" data-index="4">
+                <p>Commands</p>
+            </button>
+
+            <button class="tab" data-tab="logs" data-index="5">
+                <p>Logs</p>
+            </button>
+
+            <button class="tab" data-tab="network" data-index="6">
+                <p>Network</p>
+            </button>
+        </div>
+        
+        <div id="content-area">
+            <div id="dashboard" class="tab-content active">
+                <div class="vertical-segment">
+                    <div class="panel">
+                        <h2>Flight Data</h2>
+
+                        <div class="chart-timeline-selector-bar">
+                            <button class="chart-timeline-selector-btn" data-mode="absolute">
+                                <p>Absolute</p>
+                            </button>
+                            <button class="chart-timeline-selector-btn" data-mode="relative">
+                                <p>Relative</p>
+                            </button>
+                        </div>
+
+                        <div class="data-segment">
+                            <div class="graph-view">
+                                <canvas class="data-graph" data-data_name="altitude"></canvas>
+                            </div>
+                            <div class="data-view">
+                                <p class="title">Altitude</p>
+                                <p class="value"><span class="data-field" data-data_name="altitude"></span></p></p>
+                                <p class="subtext">(m) - Current</p>
+                            </div>
+                        </div>
+
+                        <div class="data-segment">
+                            <div class="graph-view">
+                                <canvas class="data-graph" data-data_name="velocity_z"></canvas>
+                            </div>
+                            <div class="data-view">
+                                <p class="title">Velocity</p>
+                                <p class="value"><span class="data-field" data-data_name="velocity_z"></span></p></p>
+                                <p class="subtext">(m/s) - Current</p>
+                            </div>
+                        </div>
+
+                        <div class="data-segment">
+                            <div class="graph-view">
+                                <canvas class="data-graph" data-data_name="acceleration_z"></canvas>
+                            </div>
+                            <div class="data-view">
+                                <p class="title">Acceleration</p>
+                                <p class="value"><span class="data-field" data-data_name="acceleration_z"></span></p></p>
+                                <p class="subtext">(m/s^2) - Current</p>
+                            </div>
+                        </div>
+                        
+                        <div class="data-segment">
+                            <div class="graph-view">
+                                <canvas class="data-graph" data-data_name="pressure"></canvas>
+                            </div>
+                            <div class="data-view">
+                                <p class="title">Pressure</p>
+                                <p class="value"><span class="data-field" data-data_name="pressure"></span></p></p>
+                                <p class="subtext">(mPa) - Current</p>
+                            </div>
+                        </div>
+                        
+                        <div class="data-segment">
+                            <div class="graph-view">
+                                <canvas class="data-graph" data-data_name="attitude"></canvas>
+                            </div>
+                            <div class="data-view">
+                                <p class="title">Attitude</p>
+                                <p class="value"><span class="data-field" data-data_name="attitude"></span></p></p>
+                                <p class="subtext">(deg) - Current</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="vertical-segment">
+                    <div class="horizontal-segment">
+                        <div class="vertical-segment">
+                            <div class="panel">
+                                <h2>Avionics Status</h2>
+                                <p>Status: </p>
+                                <p>Time since last message: </p>
+                                <p>Battery: <span class="data-field" data-data_name="battery"></span></span>%</p>
+                                <p>Temperature: °C</p>
+                            </div>
+                        </div>
+                        <div class="vertical-segment">
+                            <div class="panel">
+                                <h2>Payload Status</h2>
+                                <p>Status: </p>
+                                <p>Time since last message: </p>
+                                <p>Battery: %</p>
+                                <p>Temperature: °C</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="horizontal-segment">
+                        <div class="panel">
+                            <h2>Flight State</h2>
+                            <p>Current State: <span class="data-field" data-data_name="state"></span></span></p>
+                        </div>
+                    </div>
+                    <div class="horizontal-segment">
+                        <div class="panel">
+                            <h2>Errors and Warnings</h2>
+                            <p>List of errors and warnings</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="vertical-segment">
+                    <div class="horizontal-segment">
+                        <div class="panel">
+                            <h2>Map</h2>
+                            <p>Latitude: <span class="data-field" data-data_name="gnss_latitude"></span></span></p>
+                            <p>Longitude: <span class="data-field" data-data_name="gnss_longitude"></span></span></p>
+                            <p>Altitude: <span class="data-field" data-data_name="gnss_altitude"></span></span></span></p>
+                        </div>
+                    </div>
+                    <div class="horizontal-segment">
+                        <div class="panel">
+                            <h2>Video Feed (Payload)</h2>
+                            <p>(Beautiful video here)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="avionics" class="tab-content">
+                <div class="vertical-segment">
+                    <p>This is the Avionics tab!</p>
+                    <p>Display Avionics spesific data here!</p>
+                </div>
+            </div>
+
+            <div id="payload" class="tab-content">
+                <div class="vertical-segment">
+                    <p>This is the Payload tab!</p>
+                    <p>Display Payload spesific data here!</p>
+                </div>
+            </div>
+
+            <div id="logs" class="tab-content">
+                <div class="vertical-segment">
+                    <p>This is the Logs tab!</p>
+                    <p>Here we can see errors, warnings, logs and messages!</p>
+                    <p>Maybe even see logged data and download it?</p>
+                </div>
+            </div>
+
+            <div id="network" class="tab-content">
+                <div class="vertical-segment">
+                    <p>This is the Network tab!</p>
+                    <p>See network connection status here!</p>
+                    <br>
+                    <p>Internet status: <span class="network-status"></span></p>
+                </div>
+            </div>
+
+            <div id="commands" class="tab-content">
+            </div>
+        </div>
+
+        <div id="bottombar">
+            <!--TODO: Make the tooltip show its count. For example: "6 errors" or "No errors"-->
+            <!--TODO: Clicking a status label switches tabs to where the errors are shown-->
+            <div id="bot-error-status-label" class="status-label" title="Errors">
+                <img src="graphics/Icons/error_circ.png">
+                <p id="error_count_text">0</p>
+            </div>
+
+            <div class="spacer-bar"></div>
+
+            <div id="bot-warning-status-label" class="status-label" title="Warnings">
+                <img src="graphics/Icons/warning_circ.png">
+                <p id="warning_count_text">0</p>
+            </div>
+
+            <div class="spacer-bar"></div>
+
+            <div id="bot-msg-status-label" class="status-label" title="Messages">
+                <img src="graphics/Icons/msg.png">
+                <p id="msg_count_text">0</p>
+            </div>
+
+            <div class="spacer-bar"></div>
+
+            <div id="bot-websocket-status-label" class="status-label">
+                WebSocket:
+                <span id="ws_status_dot" class="status-dot" style="background-color: red;"></span>
+                <p id="ws_status_text">N/A</p>
+            </div>
+        </div>
+        
+        <script src="scripts/chartjs/chart.umd.min.js"></script>
+        <script type="module" src="scripts/main.js"></script>
+    </body>
+</html>
