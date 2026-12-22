@@ -9,6 +9,11 @@
     --color-tab-hover: #cf4f00;
     --color-tab-active: #ffcc00;
     --color-tab-active-hover: #ffcc00;
+
+    --color-btn: #cacaca;
+    --color-btn-hover: #b1b1b1;
+    --color-btn-active: #919191;
+    --color-btn-active-hover: #919191;
 }
 
 @font-face {
@@ -140,7 +145,7 @@ p {
     display: inline-flex;
     background-color: transparent;
 
-    height: 48px;
+    height: 40px;
 
     .tab {
         flex: 1 0 auto;
@@ -159,7 +164,7 @@ p {
             flex: 1 0 auto;
             text-align: center;
             color: var(--color-usnh-black);
-            font-size: 28px;
+            font-size: 24px;
             font-weight: bold;
         }
     }
@@ -193,6 +198,8 @@ p {
     }
 
     .panel {
+        display: flex;
+        flex-direction: column;
         width: 100%;
         height: 100%;
     }
@@ -201,7 +208,7 @@ p {
         margin: 0;
         justify-content: center;
         text-align: center;
-        background-color: lightgray;
+        background-color: var(--color-btn);
 
         font-style: italic;
         
@@ -267,7 +274,7 @@ p {
     display: flex;
     
     flex: 1 1 auto;
-    max-height: 124px;
+    height: 0;
     margin: 8px;
     padding: 4px;
 
@@ -326,5 +333,39 @@ p {
             font-size: 16px;
             color: gray;
         }
+    }
+}
+
+.chart-timeline-selector-bar {
+    display: flex;
+    
+    height: 24px;
+
+    .chart-timeline-selector-btn {
+        padding: 0px 32px;
+        width: fit-content;
+
+        text-align: center;
+
+        border: black;
+        border-style: solid;
+        border-width: thin;
+
+        background-color: var(--color-btn);
+
+        p {
+            font-size: 16px;
+        }
+    }
+
+    button:hover {
+        background-color: var(--color-btn-hover);
+        cursor: default;
+    }
+    button.active {
+        background-color: var(--color-btn-active);
+    }
+    button.active:hover {
+        background-color: var(--color-btn-active-hover);
     }
 }

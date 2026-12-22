@@ -1,6 +1,42 @@
-const chart_data_points = 30;
+const chart_data_points = 60;
 
+var timeline_mode = null;
 var charts_map = new Map();
+
+var timelines = {
+    "absolute": [],
+    "relative": []
+};
+
+export function SetTimelineMode(new_timeline_mode) {
+    if (new_timeline_mode == timeline_mode) return;
+    
+    const buttons = document.querySelectorAll(".chart-timeline-selector-btn");
+
+    buttons.forEach((button) => {
+        button.classList.remove("active");
+
+        if (button.dataset.mode == new_timeline_mode) {
+            button.classList.add("active");
+        }
+    });
+
+    charts_map.forEach((charts, key, map) => {
+        if (!charts) return;
+
+        charts.forEach((chart) => {
+            if (new_timeline_mode == "absolute") {
+                chart.data.labels = timelines.absolute;
+            }
+            else {
+                chart.data.labels = timelines.relative;
+            }
+            chart.update();
+        });
+    });
+
+    timeline_mode = new_timeline_mode;
+}
 
 export function UpdateGraph(label, value, graph_name) {
     const charts = charts_map.get(graph_name);
@@ -11,12 +47,28 @@ export function UpdateGraph(label, value, graph_name) {
         value = 0;
     }
 
+    timelines.absolute = timelines.absolute.splice(1 - chart_data_points);
+    timelines.absolute.push(label);
+
     charts.forEach((chart) => {
-        chart.data.labels = chart.data.labels.splice(1 - chart_data_points);
-        chart.data.labels.push(label);
+        if (timeline_mode == "absolute") {
+            chart.data.labels = timelines.absolute;
+        }
         chart.data.datasets[0].data = chart.data.datasets[0].data.splice(1 - chart_data_points);
         chart.data.datasets[0].data.push(value);
         chart.update();
+    });
+}
+
+function SetupTimelines() {
+    timelines.absolute = Array(chart_data_points).fill(' ');
+    for (var i = 0; i < chart_data_points; i++) {
+        timelines.relative.push(chart_data_points - i - 1);
+    }
+
+    const buttons = document.querySelectorAll(".chart-timeline-selector-btn");
+    buttons.forEach((button) => {
+        button.addEventListener("click", () => { SetTimelineMode(button.dataset.mode); });
     });
 }
 
@@ -25,13 +77,15 @@ export function SetupCharts() {
         console.log("Amount of datapoints in charts is too low! (" + chart_data_points + ")");
     }
 
+    SetupTimelines();
+
     const chart_canvases = document.querySelectorAll(".data-graph");
 
     chart_canvases.forEach((canvas) => {
         const chart = new Chart(canvas, {
             type: 'line',
             data: {
-                labels: Array(chart_data_points).fill(' '),
+                labels: [],
                 datasets: [{
                     data: Array(chart_data_points).fill(0)
                 }]
@@ -81,4 +135,6 @@ export function SetupCharts() {
 
         charts_map.getOrInsert(canvas.dataset.data_name, []).push(chart);
     });
+
+    SetTimelineMode("absolute");
 }
