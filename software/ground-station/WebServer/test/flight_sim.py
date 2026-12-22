@@ -1,3 +1,9 @@
+"""
+This script replays a simulation done by Systems for the Ratatoskr-prject,
+and sends it to the webserver as if it was a real flight.
+The entire simulation takes about 380 seconds from launch to touchdown.
+"""
+
 import sys
 sys.path.append("../")
 
